@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "job-search-skill",
+  "description": "The job search skill pack for Claude, by pedrambuilds",
+  "owner": {
+    "name": "pedrambuilds",
+    "url": "https://github.com/pedrambuilds"
+  },
+  "plugins": [
+    {
+      "name": "job-search",
+      "description": "Fifteen skills that find jobs that match you, rewrite your resume for each one, fill in applications for you to check and run every morning over the companies you name. Nothing is sent without your yes.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/pedrambuilds/job-search-skill"
+    }
+  ]
+}

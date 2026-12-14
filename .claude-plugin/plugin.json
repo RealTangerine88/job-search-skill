@@ -1,0 +1,21 @@
+{
+  "name": "job-search",
+  "description": "Fifteen Claude skills that run your job search with you: fifty matching jobs from companies' own job boards, a resume rewritten for each one, cover letters in your voice, applications filled in for you to check, interview practice, follow-ups after a week, and an every-morning run over the companies you name. Nothing is sent without your yes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "pedrambuilds",
+    "url": "https://github.com/pedrambuilds"
+  },
+  "homepage": "https://github.com/pedrambuilds/job-search-skill",
+  "repository": "https://github.com/pedrambuilds/job-search-skill",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "job-search",
+    "resume",
+    "cover-letter",
+    "interview",
+    "careers",
+    "humanizer"
+  ]
+}
