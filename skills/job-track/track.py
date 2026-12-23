@@ -89,14 +89,19 @@ def main():
     rows = load(a.file)
     today = date.today()
     if a.cmd == "add":
-        have = {r["id"] for r in rows} | {r["url"] for r in rows}
+        have = {v for r in rows for v in (r["id"], r["url"]) if v}
         added = 0
         with open(a.csv, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                if r.get("id") in have or r.get("url") in have:
+                jid, url = r.get("id") or "", r.get("url") or ""
+                if (jid and jid in have) or (url and url in have):
                     continue
                 rows.append({**{c: r.get(c, "") for c in COLS}, "found": today.isoformat(), "status": "found",
                              "sent": "", "next": NEXT["found"], "note": r.get("why", "")})
+                if jid:
+                    have.add(jid)
+                if url:
+                    have.add(url)
                 added += 1
         save(a.file, rows)
         print(f"added {added} new jobs ({len(rows)} in {a.file})")

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "greenhouse:lumen:1",
+    "company": "Lumen Foods",
+    "title": "Email Marketing Manager",
+    "location": "Remote",
+    "remote": true,
+    "url": "https://example.com/jobs/1",
+    "posted": "2026-12-20",
+    "pay_max": 90000,
+    "text": "Email marketing, newsletters, HubSpot, product launches, and analytics. Remote role."
+  },
+  {
+    "id": "greenhouse:doorco:2",
+    "company": "DoorCo",
+    "title": "Marketing Manager",
+    "location": "Chicago",
+    "remote": false,
+    "url": "https://example.com/jobs/2",
+    "posted": "2026-12-20",
+    "pay_max": 80000,
+    "text": "Door to door sales. This is a commission only role."
+  },
+  {
+    "id": "greenhouse:payco:3",
+    "company": "PayCo",
+    "title": "Payments Engineer",
+    "location": "Remote",
+    "remote": true,
+    "url": "https://example.com/jobs/3",
+    "posted": "2026-12-20",
+    "pay_max": 140000,
+    "text": "Build gift card checkout and stored-value products for merchants."
+  }
+]
