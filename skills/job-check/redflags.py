@@ -18,7 +18,11 @@ FLAGS = [
      "asks you to pay for something before you start"),
     (r"\b(we will|we'll|will)\s+(send|mail)\s+you\s+a\s+(check|cheque)\b|\bdeposit (the|a) (check|cheque)\b",
      "sends you a check to deposit (a common scam)"),
-    (r"\bgift ?cards?\b", "mentions gift cards"),
+    (r"\b(buy|buying|purchase|purchasing|send|sending)\b.{0,40}\bgift ?cards?\b"
+     r"|\bgift ?cards?\b.{0,40}\b(buy|buying|purchase|purchasing|send|sending)\b"
+     r"|\b(pay|paying|paid|payment)\b.{0,20}\b(with|in|via|by|using)\b.{0,10}\bgift ?cards?\b"
+     r"|\bgift ?cards?\b.{0,20}\b(as|for) payment\b",
+     "asks you to buy, send, or pay with gift cards"),
     (r"\b(bitcoin|crypto(currency)?|usdt|wire transfer|western union|moneygram|zelle)\b", "mentions crypto or money transfers"),
     (r"\b(interview|chat|contact)\w*\b.{0,40}\b(telegram|whatsapp|signal|text message|google chat|hangouts)\b",
      "interviews by chat app or text only"),

@@ -86,6 +86,18 @@ def has(text_low, text_words, phrase):
     return bool(ws) and ws <= text_words
 
 
+def has_breaker(text_low, text_words, phrase):
+    toks = re.findall(r"[a-z0-9+#]+", (phrase or "").lower())
+    if len(toks) <= 1:
+        return has(text_low, text_words, phrase)
+    ph = phrase.lower()
+    if re.search(r"(?<![a-z0-9])" + re.escape(ph) + r"(?![a-z0-9])", text_low):
+        return True
+    text_toks = re.findall(r"[a-z0-9+#]+", text_low)
+    n = len(toks)
+    return any(text_toks[i:i + n] == toks for i in range(len(text_toks) - n + 1))
+
+
 def level_gap(title, level):
     t = set(re.findall(r"[a-z]+", title.lower()))
     if level in ("intern", "junior", "entry", "entry level", "graduate"):
@@ -150,7 +162,7 @@ def score(job, p, today):
     if gap:
         total -= 15
         why.append(gap)
-    bad = [d for d in p["avoid"] if has(low, tw, d)]
+    bad = [d for d in p["avoid"] if has_breaker(low, tw, d)]
     if bad:
         total = min(total, 20)
         why.append("deal-breaker: " + ", ".join(bad))
